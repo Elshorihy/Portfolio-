@@ -276,11 +276,30 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  .sub{font-size:13.5px}
  .build{margin-top:22px}
 }
+/* ---------- language switch + LTR mirror ---------- */
+#lang{position:fixed;top:18px;z-index:41;font-family:var(--code);font-size:11px;letter-spacing:.1em;color:var(--soft);
+ background:rgba(9,15,23,.9);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;
+ transition:color .25s,border-color .25s,background .25s}
+#lang:hover{color:var(--accent);border-color:var(--accent);background:rgba(76,141,255,.10)}
+html[dir="rtl"] #lang{left:24px}
+html[dir="ltr"] #lang{right:24px}
+html[dir="ltr"] .rail{left:auto;right:34px}
+html[dir="ltr"] .wa{left:auto;right:26px}
+html[dir="ltr"] .wa .wa-t{left:auto;right:62px}
+html[dir="ltr"] .s{padding:96px 96px 80px 90px}
+@media(max-width:900px){
+ html[dir="rtl"] #lang{left:14px;top:12px;padding:5px 11px;font-size:10px}
+ html[dir="ltr"] #lang{right:14px;top:12px;padding:5px 11px;font-size:10px}
+ html[dir="ltr"] .rail{right:7px}
+ html[dir="ltr"] .wa{right:16px}
+ html[dir="ltr"] .s{padding:34px 20px 32px}
+}
 </style>
 <link rel="stylesheet" href="hero.css">
 </head>
 <body>
 <nav class="rail" id="rail"></nav>
+<button id="lang" type="button" aria-label="Switch language">EN</button>
 
 <div id="deck">
 <!-- 01 -->
@@ -739,6 +758,57 @@ addEventListener('load',function(){measure();apply(false);});
 measure();apply(false);
 reveal(secs[0]);
 </script>
+<script>
+(function(){
+  var DICT = {"الغلاف": "Cover", "حمزة شاهين": "Hamza Shaheen", "مطور ويب شامل. ببني المواقع كاملة — الواجهة، السيرفر، والداتا — وبجرّب كل حاجة على موبايلي قبل ما أنزّلها.": "Full-stack web developer. I build the whole thing: the interface, the server and the data. I test everything on my phone before it ships.", "مشاريع شغالة": "live projects", "واجهة + سيرفر": "front + back", "متاح": "available", "لشغل جديد": "for new work", "عن المطوّر": "About", "الاسم": "Name", "الدور": "Role", "مطور ويب شامل (Full Stack)": "Full-stack web developer", "الاستضافة": "Hosting", "الحالة": "Status", "متاح لشغل جديد": "Available for new work", "الأعمال": "Work", "٥ مشاريع شغالة · كل واحد ليه صفحة في العرض ده": "Five live projects, one screen each", "موقع الشيخ محمود فتحي": "Sheikh Mahmoud Fathy", "أرشيف دروس وخطب بمواعيد ولوحة تحكم للشيخ": "Lessons archive, schedules, and an admin panel for the sheikh", "جدول مذاكرة ومؤقت تركيز ومتابعة تقدم لطلاب الثانوية": "Study planner, focus timer and progress tracking for high-school students", "بوت تيليجرام بيرد على أي سؤال، مجاني": "A Telegram bot that answers any question. Free", "بيقفل التطبيقات اللي بتشتتك وقت المذاكرة": "Blocks the apps that distract you while you study", "رجال الفجر": "Regal El-Fajr", "منبه فجر مش بيتلغي غير بصور وتحدي حسابي": "A Fajr alarm you cannot switch off with a button", "موقع لدروس وخطب الشيخ محمود فتحي: أرشيف الدروس بتصنيفات، مواعيد الدروس في المساجد، ولوحة تحكم الشيخ يضيف بيها الدروس بنفسه.": "A site for Sheikh Mahmoud Fathy's lessons and sermons: lessons archived by category, class times across mosques, and an admin panel the sheikh uses to add lessons himself.", "تيليجرام أول بأول": "Telegram, live", "شغال · ٧٥ محاضرة": "live · 75 lectures", "موقع لطلاب الثانوية: جدول المذاكرة، المواد والحصص، مؤقت تركيز، ومتابعة تقدمك.": "A site for high-school students: study planner, subjects and classes, a focus timer and progress tracking.", "تعليم": "education", "شغال": "live", "بوت على تيليجرام بتسأله أي حاجة وهو بيرد عليك، ومجاني.": "A Telegram bot. Ask it anything and it answers. Free.", "مساعد": "assistant", "بيقفل التطبيقات اللي بتشتتك، عشان تركز في مذاكرتك.": "Blocks the apps that distract you so you can focus on studying.", "موبايل": "mobile", "الرابط لسه مش منزّل": "not released yet", "تركيز": "focus", "منبه فجر مش بيتلغي بزرار: بيرن بصوت عالي وفلاش وفايبريشن، ومش بيقف غير لما تصوّر الحمام وتطابق الصورة وتحل مسألة حسابية.": "A Fajr alarm with no off switch. It rings loud, flashes and vibrates, and it only stops when you photograph the bathroom, match the photo and solve a maths problem.", "قبل الفجر بـ ١٥ دقيقة": "15 minutes before Fajr", "صورة + مسألة": "photo + maths", "الفجر بعد ١٥ دقيقة": "Fajr in 15 minutes", "المهارات والرحلة": "Skills and path", "المشروع كامل": "The whole project", "واجهة، سيرفر، داتا، ونشر — بمسكها من الأول للآخر.": "Interface, server, data and deploy. I take it from start to finish.", "الشكل المفهوم": "Clear interface", "الواجهة الواضحة أهم من تأثيرات كتير، وكل زرار له لازمة.": "A clear interface beats a pile of effects, and every button earns its place.", "التعلّم بالشغل": "Learning by building", "كل مشروع بيضيف حاجة، وبصلّح اللي فات بدل ما أسيبه.": "Every project adds something, and I fix what came before instead of leaving it.", "تواصل": "Contact", "لو عندك فكرة أو محتاج حاجة تتعمل، ابعتلي.": "If you have an idea, or need something built, send me a message.", "واتساب": "WhatsApp", "فيسبوك": "Facebook", "إنستجرام": "Instagram", "جيت هاب": "GitHub", "كلمني على واتساب": "Message me on WhatsApp"};
+  var root = document.documentElement;
+  var deck = document.getElementById('deck');
+  var nodes = [];
+  (function collect(){
+    var w = document.createTreeWalker(deck, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+      var tag = n.parentNode && n.parentNode.nodeName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='PRE') return NodeFilter.FILTER_REJECT;
+      return /\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }});
+    var n; while((n = w.nextNode())) nodes.push([n, n.nodeValue]);
+  })();
+  var btn = document.getElementById('lang');
+  function setLang(l){
+    var en = (l === 'en');
+    root.setAttribute('lang', en ? 'en' : 'ar');
+    root.setAttribute('dir', en ? 'ltr' : 'rtl');
+    for(var i=0;i<nodes.length;i++){
+      var n = nodes[i][0], t = nodes[i][1];
+      if(!n.parentNode) continue;
+      if(!en){ if(n.nodeValue !== t) n.nodeValue = t; continue; }
+      var key = t.trim();
+      var val = DICT[key];
+      if(val === undefined) continue;
+      var out = t.replace(key, val);
+      if(n.nodeValue !== out) n.nodeValue = out;
+    }
+    var rail = document.querySelectorAll('.rail a');
+    for(var k=0;k<rail.length;k++){
+      var sec = document.getElementById(rail[k].getAttribute('href').slice(1));
+      var lbl = sec ? (sec.getAttribute('data-lbl')||'') : '';
+      var txt = en ? (DICT[lbl] || lbl) : lbl;
+      var span = rail[k].querySelector('.lbl');
+      if(span && span.textContent !== txt) span.textContent = txt;
+      rail[k].setAttribute('aria-label', txt);
+    }
+    var wa = document.querySelector('a.wa');
+    if(wa) wa.setAttribute('aria-label', en ? 'Message me on WhatsApp' : 'كلمني على واتساب');
+    if(btn) btn.textContent = en ? 'AR' : 'EN';
+    try{ localStorage.setItem('pf-lang', en ? 'en' : 'ar'); }catch(e){}
+  }
+  if(btn) btn.addEventListener('click', function(){
+    setLang(root.getAttribute('dir') === 'ltr' ? 'ar' : 'en');
+  });
+  var saved = null;
+  try{ saved = localStorage.getItem('pf-lang'); }catch(e){}
+  setLang(saved === 'en' ? 'en' : 'ar');
+})();
+</script>
 <a class="wa" href="https://wa.me/Elshori7y" target="_blank" rel="noopener" aria-label="كلمني على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-t">كلمني على واتساب</span></a>
 <script>
 (function(){
@@ -765,4 +835,4 @@ reveal(secs[0]);
 })();
 </script>
 </body>
-                                           </html>
+ </html>
