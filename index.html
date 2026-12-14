@@ -116,7 +116,7 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 .links a span:last-child{font-family:var(--code);font-size:11.5px;color:var(--accent)}
 .build{margin-top:30px;font-family:var(--code);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
 /* ---------- cover portrait + fx ---------- */
-.cover{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;max-width:1240px;padding-left:46px}
+.cover{display:grid;grid-template-columns:1.16fr .84fr;gap:40px;align-items:center;max-width:1240px;padding-left:46px}
 .cover-pic{position:relative;height:min(72vh,660px);display:flex;align-items:flex-end;justify-content:center;isolation:isolate;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#070D16,#05090F 60%,#070C14)}
 .codebar{position:absolute;top:0;left:0;right:0;height:29px;display:flex;align-items:center;gap:8px;padding:0 10px;z-index:6;border-bottom:1px solid var(--line2);background:rgba(7,13,22,.94)}
 .cdots{display:flex;gap:5px;margin-right:4px}.cdots i{width:7px;height:7px;border-radius:50%;background:#1E2A38;display:block}
@@ -168,19 +168,16 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 /* figure */
 .cover-pic .fig{position:relative;height:min(64vh,588px);line-height:0;
  filter:none;
- -webkit-mask-image:none;mask-image:none}
+ -webkit-mask-image:linear-gradient(to bottom,#000 80%,rgba(0,0,0,.55) 92%,rgba(0,0,0,0) 100%)}
 .cover-pic .fig .glow{position:absolute;inset:0;z-index:0;pointer-events:none;
  -webkit-mask-image:var(--pic);mask-image:var(--pic);
  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
  background:linear-gradient(178deg,rgba(110,170,255,.60) 0%,rgba(74,134,255,.42) 48%,rgba(52,104,235,.20) 88%);
  filter:blur(17px);transform:scale(1.018);transform-origin:bottom center}
-.cover-pic .fig .rim{position:absolute;inset:0;z-index:1;animation:breathe 6.5s ease-in-out infinite;will-change:opacity;opacity:.05}
+.cover-pic .fig .rim{position:absolute;inset:0;z-index:1;animation:breathe 6.5s ease-in-out infinite;will-change:opacity}
 .cover-pic .fig .rimin{display:block;height:100%;width:100%;background:var(--pic) bottom center/contain no-repeat;transform:scale(1.012);transform-origin:bottom center;
  filter:brightness(0) invert(1) blur(13px) drop-shadow(0 0 20px rgba(76,141,255,1));opacity:1}
-/* v11 dissolve: cutout and its glow fade into the backdrop, no box edge */
-.cover-pic .fig .me{position:relative;z-index:2;height:100%;display:block;filter:contrast(1.03) saturate(1.03);
- -webkit-mask-image:radial-gradient(ellipse 74% 80% at 50% 38%,#000 60%,rgba(0,0,0,.72) 80%,rgba(0,0,0,0) 100%);
- mask-image:radial-gradient(ellipse 74% 80% at 50% 38%,#000 60%,rgba(0,0,0,.72) 80%,rgba(0,0,0,0) 100%)}
+
 .cover-pic .fig .lit,.cover-pic .fig .lit2{position:absolute;inset:0;z-index:3;mix-blend-mode:screen;pointer-events:none;
  -webkit-mask-image:var(--pic);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;
  mask-image:var(--pic);mask-size:100% 100%;mask-repeat:no-repeat}
@@ -194,78 +191,11 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.25) 42%,transparent 76%);
  mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.25) 42%,transparent 76%)}
 .cover-pic .reflin{width:100%;height:100%;background:var(--pic) center bottom/contain no-repeat;transform:scaleY(-1);display:block}
-/* ===== clubstage: red nightlife hero ===== */
-.cover-pic{background:#0A0206}
-/* v12 fullbleed: whole photo in frame, code layer and cutout gone */
-.cover-pic .pwrap.f{display:none!important}
-.cover-pic .shot{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--shot) 50% 8%/132% auto no-repeat;filter:saturate(.60) contrast(1.16) brightness(1.02)}
-.cover-pic .grade{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(92% 84% at 50% 32%,rgba(206,32,52,.62) 0%,rgba(140,12,32,.86) 52%,rgba(60,4,18,.95) 78%,rgba(24,0,9,.99) 100%)}
-.cover-pic .key{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(44% 36% at 50% 24%,rgba(255,168,128,.58),rgba(255,80,54,.18) 56%,rgba(0,0,0,0) 80%)}
-.cover-pic .vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(118% 96% at 50% 34%,rgba(0,0,0,0) 40%,rgba(10,1,8,.52) 70%,rgba(6,0,6,.94) 100%)}
-.cover-pic .club{position:absolute;inset:0;z-index:1;pointer-events:none;
- background:
-  /* v11c wash: even red across the panel, no bright core behind the head */
-  radial-gradient(96% 84% at 50% 36%,rgba(255,48,54,.26),rgba(255,48,54,0) 88%),
-  radial-gradient(34% 52% at 6% 2%,rgba(255,74,42,.26),rgba(255,74,42,0) 74%),
-  radial-gradient(38% 58% at 96% 6%,rgba(255,26,66,.24),rgba(255,26,66,0) 76%),
-  radial-gradient(96% 30% at 50% 97%,rgba(255,64,48,.50),rgba(255,64,48,0) 72%),
-  radial-gradient(126% 62% at 50% 104%,rgba(150,8,30,.66),rgba(150,8,30,0) 62%)}
-.cover-pic .bars{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.55;
- background:repeating-linear-gradient(90deg,rgba(255,60,56,.26) 0 1px,rgba(255,60,56,0) 1px 27px);
- -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.30) 36%,transparent 64%);
- mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.30) 36%,transparent 64%)}
-.cover-pic .bokeh{position:absolute;inset:0;z-index:2;pointer-events:none;filter:blur(9px);opacity:.95}
-.cover-pic .bokeh i{position:absolute;border-radius:50%;display:block;
- background:radial-gradient(closest-side,rgba(255,196,150,.85),rgba(255,104,74,.30) 58%,rgba(255,90,70,0) 78%)}
-.cover-pic .bokeh i:nth-child(1){left:7%;top:12%;width:54px;height:54px;animation:flick 9s ease-in-out infinite}
-.cover-pic .bokeh i:nth-child(2){left:24%;top:8%;width:22px;height:22px;opacity:.75}
-.cover-pic .bokeh i:nth-child(3){left:41%;top:20%;width:16px;height:16px;opacity:.6}
-.cover-pic .bokeh i:nth-child(4){left:63%;top:11%;width:30px;height:30px;animation:flick 13s ease-in-out infinite 2s}
-.cover-pic .bokeh i:nth-child(5){left:79%;top:19%;width:20px;height:20px;opacity:.7}
-.cover-pic .bokeh i:nth-child(6){left:88%;top:7%;width:48px;height:48px;opacity:.8}
-.cover-pic .bokeh i:nth-child(7){left:14%;top:34%;width:14px;height:14px;opacity:.5}
-.cover-pic .bokeh i:nth-child(8){left:52%;top:6%;width:12px;height:12px;opacity:.45}
-.cover-pic .bokeh i:nth-child(9){left:70%;top:34%;width:26px;height:26px;opacity:.5}
-.cover-pic .bokeh i:nth-child(10){left:34%;top:44%;width:11px;height:11px;opacity:.4}
-@keyframes flick{0%,100%{opacity:.35}45%{opacity:.95}52%{opacity:.5}60%{opacity:1}}
-.cover-pic .crowd{position:absolute;left:0;right:0;bottom:0;height:42%;width:100%;z-index:4;pointer-events:none;filter:blur(2.6px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 22%,#000 58%);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 22%,#000 58%)}
-.cover-pic .crowd g[stroke]{stroke:#FF3A32;stroke-opacity:.20;stroke-width:1.4}
-.cover-pic .haze{position:absolute;inset:0;z-index:5;pointer-events:none;
- background:radial-gradient(70% 46% at 50% 78%,rgba(255,70,60,.16),rgba(255,70,60,0) 70%),
-            radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,0) 40%,rgba(4,0,6,.55) 100%)}
-.cover-pic .flash{position:absolute;inset:0;z-index:5;pointer-events:none}
-.cover-pic .flash i{position:absolute;width:7px;height:7px;border-radius:50%;background:#FFF6E4;
- box-shadow:0 0 22px 8px rgba(255,214,170,.55),0 0 60px 20px rgba(255,120,90,.22);opacity:0;
- animation:flashpop 11s ease-in-out infinite}
-.cover-pic .flash i:nth-child(1){left:19%;top:31%;animation-delay:1.2s}
-.cover-pic .flash i:nth-child(2){left:74%;top:26%;animation-delay:5.4s}
-.cover-pic .flash i:nth-child(3){left:47%;top:15%;animation-delay:8.6s}
-@keyframes flashpop{0%,92%,100%{opacity:0;transform:scale(.4)}93%{opacity:1;transform:scale(1)}95%{opacity:.35}97%{opacity:.9}}
-/* code folded into the backdrop */
-.cover-pic .codebar{display:flex;height:24px;background:linear-gradient(180deg,rgba(10,2,12,.92),rgba(10,2,12,.58));border-bottom:1px solid rgba(255,96,72,.22)}
-/* v12c: code at full presence, soft hole around his face, bottom fade on the wrapper */
-.cover-pic .codebox{position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.42) 78%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.42) 78%,rgba(0,0,0,0) 100%)}
-.cover-pic .codeflow{top:0;opacity:1;z-index:2;-webkit-mask-image:radial-gradient(54% 38% at 50% 24%,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.78) 80%,#000 94%);mask-image:radial-gradient(54% 38% at 50% 24%,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.78) 80%,#000 94%)} /* v12d */
-.cover-pic .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,1,9,.74) 0%,rgba(8,1,10,.40) 38%,rgba(10,1,8,.10) 64%,rgba(8,0,6,.04) 100%)}
-.cover-pic .wash{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(170,16,38,.30) 0%,rgba(130,10,30,.24) 46%,rgba(64,2,18,.16) 74%,rgba(30,0,10,.10) 100%)}
-.cover-pic .flow{animation-duration:52s}
-/* red rim + warm key light on him */
-.cover-pic .pwrap.f{z-index:3}
-.cover-pic .fig{height:min(54vh,478px)}
-/* the old halo layer painted a visible box behind the cutout: dropped.
-   the red rim now comes from the drop-shadow on the cutout itself. */
-.cover-pic .fig .glow{display:none}
-.cover-pic .fig .rim img{filter:brightness(0) invert(1) blur(13px) drop-shadow(0 0 22px rgba(255,58,44,1)) drop-shadow(0 0 54px rgba(255,20,44,.85))}
-/* v11b evenwash: one tight rim, no wide glow patch */
-.cover-pic .fig .me{filter:contrast(1.05) saturate(1.06) brightness(1.07) drop-shadow(0 0 9px rgba(255,66,42,.50))}
-.cover-pic .fig .lit{background:none}
-.cover-pic .fig .lit2{background:none}
-.cover-pic .scan{background:linear-gradient(90deg,transparent,rgba(255,196,160,.85),transparent);box-shadow:0 0 18px 2px rgba(255,90,70,.5)}
 /* glitch */
 .cover-pic .fgl.gl{animation:glitchfx .2s steps(2) 1}
 @keyframes glitchfx{
- 0%{filter:drop-shadow(5px 0 0 rgba(255,40,90,.60)) drop-shadow(-5px 0 0 rgba(255,150,60,.55));transform:translate3d(-3px,0,0)}
- 50%{filter:drop-shadow(-6px 0 0 rgba(255,40,90,.55)) drop-shadow(6px 0 0 rgba(255,150,60,.5));transform:translate3d(4px,1px,0)}
+ 0%{filter:drop-shadow(5px 0 0 rgba(255,60,110,.60)) drop-shadow(-5px 0 0 rgba(60,150,255,.60));transform:translate3d(-3px,0,0)}
+ 50%{filter:drop-shadow(-6px 0 0 rgba(255,60,110,.55)) drop-shadow(6px 0 0 rgba(60,150,255,.55));transform:translate3d(4px,1px,0)}
  100%{filter:none;transform:none}}
 .cover-pic .scan{position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;opacity:0;
  background:linear-gradient(90deg,transparent,rgba(180,215,255,.85),transparent);box-shadow:0 0 14px rgba(90,160,255,.8)}
@@ -276,8 +206,6 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 #s1.off .flow,#s1.scrolling .flow{animation-play-state:paused}
 #s1.scrolling .sky,#s1.scrolling .halo,#s1.scrolling .halo2,#s1.scrolling .fl,#s1.scrolling .fig .rim,#s1.scrolling .fig .lit{animation-play-state:paused}
 @media(max-width:900px){
- .cover-pic .crowd{height:44%;filter:blur(2px)}
- .cover-pic .bokeh{filter:blur(6px)}
  .cover-pic .sky{width:min(88vh,840px);height:min(88vh,840px);bottom:-6%;opacity:.62;animation-duration:60s}
  .cover-pic .dust{opacity:.75}
  .cover-pic .halo{animation-duration:56s}
@@ -309,14 +237,14 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  .links a{padding:20px 18px}
  .idx li{padding-top:4px;padding-bottom:4px}
  .cover{grid-template-columns:1fr;gap:10px;max-width:100%;padding-left:0}
- .cover-pic{order:-1;height:min(42vh,356px);align-self:stretch}
+ .cover-pic{order:-1;height:min(39vh,330px)}
  .codebar{height:24px;padding:0 8px}
  .ctab{font-size:8.5px;padding:2px 6px}
- .codeflow{top:0}
+ .codeflow{top:24px}
  .codd{padding:0 6px 0 7px;gap:6px}
  .gut,.code{font-size:7.5px;line-height:1.7}
  .ctab:not(.on){display:none}
- .cover-pic .fig{height:min(31vh,262px)}
+ .cover-pic .fig{height:min(34vh,286px)}
  .cover-pic .bloom{width:min(38vh,320px);height:min(38vh,320px);bottom:6px}
  .cover-pic .floor{width:min(30vh,240px);bottom:20px}
  .cover-pic .halo{width:min(40vh,330px);height:min(40vh,330px);bottom:2px}
@@ -406,14 +334,8 @@ html[dir="ltr"] .s{padding:96px 96px 80px 90px}
    <div class="rv term" style="--d:400ms"><span class="p">$</span> whoami <span class="o">→</span> hamza shaheen · full-stack web developer</div>
   </div>
   <div class="cover-pic rv" style="--d:220ms">
-   <div class="shot" aria-hidden="true"></div>
-   <div class="grade" aria-hidden="true"></div>
-   <div class="key" aria-hidden="true"></div>
-   <div class="scrim" aria-hidden="true"></div>
    <div class="codebar" dir="ltr"><span class="cdots"><i></i><i></i><i></i></span><span class="ctab on">hero.tsx</span><span class="ctab">stack.json</span><span class="ctab">me.md</span></div>
-   <div class="club" aria-hidden="true"></div>
-   <div class="bars" aria-hidden="true"></div>
-   <div class="codebox" aria-hidden="true"><div class="codeflow" aria-hidden="true" dir="ltr"><div class="flow"><div class="codd"><div class="gut">01
+   <div class="codeflow" aria-hidden="true" dir="ltr"><div class="flow"><div class="codd"><div class="gut">01
 02
 03
 04
@@ -620,11 +542,6 @@ next.<span class="tfn">forEach</span>((p) =&gt; <span class="tfn">render</span>(
 <span class="tfn">createApp</span>(hamza).<span class="tfn">mount</span>(<span class="tstr">"#root"</span>);<span class="caret"></span></pre></div></div></div>   <div class="pwrap f" data-f="40"><div class="fl"><div class="fgl">
      <div class="fig"><span class="glow"></span><span class="rim"><span class="rimin"></span></span><div class="me" role="img" aria-label="حمزة شاهين"></div><span class="lit"></span><span class="lit2"></span></div>
    </div></div></div>
-   <div class="wash" aria-hidden="true"></div></div>
-   <div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <div class="vig" aria-hidden="true"></div><svg class="crowd" viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="pg"><stop offset="0" stop-color="#FFE7BE" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7BE" stop-opacity="0"/></radialGradient><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".26" stop-color="#000" stop-opacity=".62"/><stop offset=".6" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="1"/></linearGradient></defs><g><g fill="#1E070D"><circle cx="16" cy="112" r="13"/><ellipse cx="16" cy="156" rx="33" ry="39"/><circle cx="58" cy="120" r="16"/><ellipse cx="58" cy="174" rx="41" ry="48"/><circle cx="104" cy="110" r="12"/><ellipse cx="104" cy="151" rx="31" ry="36"/><circle cx="150" cy="122" r="15"/><ellipse cx="150" cy="173" rx="38" ry="45"/><circle cx="192" cy="113" r="14"/><ellipse cx="192" cy="161" rx="36" ry="42"/><circle cx="236" cy="121" r="12"/><ellipse cx="236" cy="162" rx="31" ry="36"/><circle cx="280" cy="111" r="16"/><ellipse cx="280" cy="165" rx="41" ry="48"/><circle cx="324" cy="120" r="13"/><ellipse cx="324" cy="164" rx="33" ry="39"/><circle cx="368" cy="112" r="15"/><ellipse cx="368" cy="163" rx="38" ry="45"/><circle cx="412" cy="121" r="12"/><ellipse cx="412" cy="162" rx="31" ry="36"/><circle cx="456" cy="110" r="16"/><ellipse cx="456" cy="164" rx="41" ry="48"/><circle cx="500" cy="119" r="14"/><ellipse cx="500" cy="167" rx="36" ry="42"/><circle cx="544" cy="113" r="13"/><ellipse cx="544" cy="157" rx="33" ry="39"/><circle cx="584" cy="121" r="15"/><ellipse cx="584" cy="172" rx="38" ry="45"/></g><g fill="#12030C"><circle cx="34" cy="136" r="21"/><ellipse cx="34" cy="207" rx="54" ry="63"/><circle cx="96" cy="144" r="24"/><ellipse cx="96" cy="226" rx="61" ry="72"/><circle cx="158" cy="134" r="19"/><ellipse cx="158" cy="199" rx="48" ry="57"/><circle cx="216" cy="143" r="23"/><ellipse cx="216" cy="221" rx="59" ry="69"/><circle cx="276" cy="135" r="20"/><ellipse cx="276" cy="203" rx="51" ry="60"/><circle cx="338" cy="145" r="24"/><ellipse cx="338" cy="227" rx="61" ry="72"/><circle cx="398" cy="134" r="19"/><ellipse cx="398" cy="199" rx="48" ry="57"/><circle cx="458" cy="142" r="22"/><ellipse cx="458" cy="217" rx="56" ry="66"/><circle cx="520" cy="137" r="23"/><ellipse cx="520" cy="215" rx="59" ry="69"/><circle cx="578" cy="145" r="20"/><ellipse cx="578" cy="213" rx="51" ry="60"/></g><g fill="#080206" stroke="#FF4A3A" stroke-opacity=".26" stroke-width="1.6"><circle cx="62" cy="166" r="31"/><ellipse cx="62" cy="271" rx="79" ry="93"/><circle cx="184" cy="174" r="35"/><ellipse cx="184" cy="293" rx="89" ry="105"/><circle cx="302" cy="162" r="29"/><ellipse cx="302" cy="261" rx="74" ry="87"/><circle cx="424" cy="172" r="33"/><ellipse cx="424" cy="284" rx="84" ry="99"/><circle cx="548" cy="165" r="30"/><ellipse cx="548" cy="267" rx="76" ry="90"/></g><circle cx="112" cy="96" r="19" fill="url(#pg)"/><rect x="107" y="88" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(-14 112 96)"/><circle cx="252" cy="104" r="19" fill="url(#pg)"/><rect x="247" y="96" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(9 252 104)"/><circle cx="392" cy="92" r="19" fill="url(#pg)"/><rect x="387" y="84" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(-8 392 92)"/><circle cx="496" cy="110" r="19" fill="url(#pg)"/><rect x="491" y="102" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(12 496 110)"/></g></svg>
-   <div class="haze" aria-hidden="true"></div>
-   <div class="flash" aria-hidden="true"><i></i><i></i><i></i></div>
    <div class="scan"></div>
   </div>
  </div>
@@ -941,4 +858,4 @@ reveal(secs[0]);
 })();
 </script>
 </body>
- </html>
+       </html>
