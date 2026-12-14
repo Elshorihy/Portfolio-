@@ -196,6 +196,12 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 .cover-pic .reflin{width:100%;height:100%;background:var(--pic) center bottom/contain no-repeat;transform:scaleY(-1);display:block}
 /* ===== clubstage: red nightlife hero ===== */
 .cover-pic{background:#0A0206}
+/* v12 fullbleed: whole photo in frame, code layer and cutout gone */
+.cover-pic .pwrap.f{display:none!important}
+.cover-pic .shot{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--shot) 50% 8%/132% auto no-repeat;filter:saturate(.60) contrast(1.16) brightness(1.02)}
+.cover-pic .grade{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(92% 84% at 50% 32%,rgba(206,32,52,.62) 0%,rgba(140,12,32,.86) 52%,rgba(60,4,18,.95) 78%,rgba(24,0,9,.99) 100%)}
+.cover-pic .key{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(44% 36% at 50% 24%,rgba(255,168,128,.58),rgba(255,80,54,.18) 56%,rgba(0,0,0,0) 80%)}
+.cover-pic .vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(118% 96% at 50% 34%,rgba(0,0,0,0) 40%,rgba(10,1,8,.52) 70%,rgba(6,0,6,.94) 100%)}
 .cover-pic .club{position:absolute;inset:0;z-index:1;pointer-events:none;
  background:
   /* v11c wash: even red across the panel, no bright core behind the head */
@@ -203,8 +209,7 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
   radial-gradient(34% 52% at 6% 2%,rgba(255,74,42,.26),rgba(255,74,42,0) 74%),
   radial-gradient(38% 58% at 96% 6%,rgba(255,26,66,.24),rgba(255,26,66,0) 76%),
   radial-gradient(96% 30% at 50% 97%,rgba(255,64,48,.50),rgba(255,64,48,0) 72%),
-  radial-gradient(126% 62% at 50% 104%,rgba(150,8,30,.66),rgba(150,8,30,0) 62%),
-  linear-gradient(180deg,#1D030A 0%,#13040C 44%,#08020A 100%)}
+  radial-gradient(126% 62% at 50% 104%,rgba(150,8,30,.66),rgba(150,8,30,0) 62%)}
 .cover-pic .bars{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.55;
  background:repeating-linear-gradient(90deg,rgba(255,60,56,.26) 0 1px,rgba(255,60,56,0) 1px 27px);
  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.30) 36%,transparent 64%);
@@ -237,10 +242,12 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 .cover-pic .flash i:nth-child(3){left:47%;top:15%;animation-delay:8.6s}
 @keyframes flashpop{0%,92%,100%{opacity:0;transform:scale(.4)}93%{opacity:1;transform:scale(1)}95%{opacity:.35}97%{opacity:.9}}
 /* code folded into the backdrop */
-.cover-pic .codebar{display:none}
-.cover-pic .codeflow{top:0;opacity:.17;
- -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.45) 34%,transparent 58%);
- mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.45) 34%,transparent 58%)}
+.cover-pic .codebar{display:flex;height:24px;background:linear-gradient(180deg,rgba(10,2,12,.92),rgba(10,2,12,.58));border-bottom:1px solid rgba(255,96,72,.22)}
+/* v12c: code at full presence, soft hole around his face, bottom fade on the wrapper */
+.cover-pic .codebox{position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.42) 78%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.42) 78%,rgba(0,0,0,0) 100%)}
+.cover-pic .codeflow{top:0;opacity:1;z-index:2;-webkit-mask-image:radial-gradient(54% 38% at 50% 24%,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.78) 80%,#000 94%);mask-image:radial-gradient(54% 38% at 50% 24%,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.78) 80%,#000 94%)} /* v12d */
+.cover-pic .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,1,9,.74) 0%,rgba(8,1,10,.40) 38%,rgba(10,1,8,.10) 64%,rgba(8,0,6,.04) 100%)}
+.cover-pic .wash{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(170,16,38,.30) 0%,rgba(130,10,30,.24) 46%,rgba(64,2,18,.16) 74%,rgba(30,0,10,.10) 100%)}
 .cover-pic .flow{animation-duration:52s}
 /* red rim + warm key light on him */
 .cover-pic .pwrap.f{z-index:3}
@@ -399,10 +406,14 @@ html[dir="ltr"] .s{padding:96px 96px 80px 90px}
    <div class="rv term" style="--d:400ms"><span class="p">$</span> whoami <span class="o">→</span> hamza shaheen · full-stack web developer</div>
   </div>
   <div class="cover-pic rv" style="--d:220ms">
+   <div class="shot" aria-hidden="true"></div>
+   <div class="grade" aria-hidden="true"></div>
+   <div class="key" aria-hidden="true"></div>
+   <div class="scrim" aria-hidden="true"></div>
    <div class="codebar" dir="ltr"><span class="cdots"><i></i><i></i><i></i></span><span class="ctab on">hero.tsx</span><span class="ctab">stack.json</span><span class="ctab">me.md</span></div>
    <div class="club" aria-hidden="true"></div>
    <div class="bars" aria-hidden="true"></div>
-   <div class="codeflow" aria-hidden="true" dir="ltr"><div class="flow"><div class="codd"><div class="gut">01
+   <div class="codebox" aria-hidden="true"><div class="codeflow" aria-hidden="true" dir="ltr"><div class="flow"><div class="codd"><div class="gut">01
 02
 03
 04
@@ -609,8 +620,9 @@ next.<span class="tfn">forEach</span>((p) =&gt; <span class="tfn">render</span>(
 <span class="tfn">createApp</span>(hamza).<span class="tfn">mount</span>(<span class="tstr">"#root"</span>);<span class="caret"></span></pre></div></div></div>   <div class="pwrap f" data-f="40"><div class="fl"><div class="fgl">
      <div class="fig"><span class="glow"></span><span class="rim"><span class="rimin"></span></span><div class="me" role="img" aria-label="حمزة شاهين"></div><span class="lit"></span><span class="lit2"></span></div>
    </div></div></div>
+   <div class="wash" aria-hidden="true"></div></div>
    <div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <svg class="crowd" viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="pg"><stop offset="0" stop-color="#FFE7BE" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7BE" stop-opacity="0"/></radialGradient><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".26" stop-color="#000" stop-opacity=".62"/><stop offset=".6" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="1"/></linearGradient></defs><g><g fill="#1E070D"><circle cx="16" cy="112" r="13"/><ellipse cx="16" cy="156" rx="33" ry="39"/><circle cx="58" cy="120" r="16"/><ellipse cx="58" cy="174" rx="41" ry="48"/><circle cx="104" cy="110" r="12"/><ellipse cx="104" cy="151" rx="31" ry="36"/><circle cx="150" cy="122" r="15"/><ellipse cx="150" cy="173" rx="38" ry="45"/><circle cx="192" cy="113" r="14"/><ellipse cx="192" cy="161" rx="36" ry="42"/><circle cx="236" cy="121" r="12"/><ellipse cx="236" cy="162" rx="31" ry="36"/><circle cx="280" cy="111" r="16"/><ellipse cx="280" cy="165" rx="41" ry="48"/><circle cx="324" cy="120" r="13"/><ellipse cx="324" cy="164" rx="33" ry="39"/><circle cx="368" cy="112" r="15"/><ellipse cx="368" cy="163" rx="38" ry="45"/><circle cx="412" cy="121" r="12"/><ellipse cx="412" cy="162" rx="31" ry="36"/><circle cx="456" cy="110" r="16"/><ellipse cx="456" cy="164" rx="41" ry="48"/><circle cx="500" cy="119" r="14"/><ellipse cx="500" cy="167" rx="36" ry="42"/><circle cx="544" cy="113" r="13"/><ellipse cx="544" cy="157" rx="33" ry="39"/><circle cx="584" cy="121" r="15"/><ellipse cx="584" cy="172" rx="38" ry="45"/></g><g fill="#12030C"><circle cx="34" cy="136" r="21"/><ellipse cx="34" cy="207" rx="54" ry="63"/><circle cx="96" cy="144" r="24"/><ellipse cx="96" cy="226" rx="61" ry="72"/><circle cx="158" cy="134" r="19"/><ellipse cx="158" cy="199" rx="48" ry="57"/><circle cx="216" cy="143" r="23"/><ellipse cx="216" cy="221" rx="59" ry="69"/><circle cx="276" cy="135" r="20"/><ellipse cx="276" cy="203" rx="51" ry="60"/><circle cx="338" cy="145" r="24"/><ellipse cx="338" cy="227" rx="61" ry="72"/><circle cx="398" cy="134" r="19"/><ellipse cx="398" cy="199" rx="48" ry="57"/><circle cx="458" cy="142" r="22"/><ellipse cx="458" cy="217" rx="56" ry="66"/><circle cx="520" cy="137" r="23"/><ellipse cx="520" cy="215" rx="59" ry="69"/><circle cx="578" cy="145" r="20"/><ellipse cx="578" cy="213" rx="51" ry="60"/></g><g fill="#080206" stroke="#FF4A3A" stroke-opacity=".26" stroke-width="1.6"><circle cx="62" cy="166" r="31"/><ellipse cx="62" cy="271" rx="79" ry="93"/><circle cx="184" cy="174" r="35"/><ellipse cx="184" cy="293" rx="89" ry="105"/><circle cx="302" cy="162" r="29"/><ellipse cx="302" cy="261" rx="74" ry="87"/><circle cx="424" cy="172" r="33"/><ellipse cx="424" cy="284" rx="84" ry="99"/><circle cx="548" cy="165" r="30"/><ellipse cx="548" cy="267" rx="76" ry="90"/></g><circle cx="112" cy="96" r="19" fill="url(#pg)"/><rect x="107" y="88" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(-14 112 96)"/><circle cx="252" cy="104" r="19" fill="url(#pg)"/><rect x="247" y="96" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(9 252 104)"/><circle cx="392" cy="92" r="19" fill="url(#pg)"/><rect x="387" y="84" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(-8 392 92)"/><circle cx="496" cy="110" r="19" fill="url(#pg)"/><rect x="491" y="102" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(12 496 110)"/></g></svg>
+   <div class="vig" aria-hidden="true"></div><svg class="crowd" viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="pg"><stop offset="0" stop-color="#FFE7BE" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7BE" stop-opacity="0"/></radialGradient><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".26" stop-color="#000" stop-opacity=".62"/><stop offset=".6" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="1"/></linearGradient></defs><g><g fill="#1E070D"><circle cx="16" cy="112" r="13"/><ellipse cx="16" cy="156" rx="33" ry="39"/><circle cx="58" cy="120" r="16"/><ellipse cx="58" cy="174" rx="41" ry="48"/><circle cx="104" cy="110" r="12"/><ellipse cx="104" cy="151" rx="31" ry="36"/><circle cx="150" cy="122" r="15"/><ellipse cx="150" cy="173" rx="38" ry="45"/><circle cx="192" cy="113" r="14"/><ellipse cx="192" cy="161" rx="36" ry="42"/><circle cx="236" cy="121" r="12"/><ellipse cx="236" cy="162" rx="31" ry="36"/><circle cx="280" cy="111" r="16"/><ellipse cx="280" cy="165" rx="41" ry="48"/><circle cx="324" cy="120" r="13"/><ellipse cx="324" cy="164" rx="33" ry="39"/><circle cx="368" cy="112" r="15"/><ellipse cx="368" cy="163" rx="38" ry="45"/><circle cx="412" cy="121" r="12"/><ellipse cx="412" cy="162" rx="31" ry="36"/><circle cx="456" cy="110" r="16"/><ellipse cx="456" cy="164" rx="41" ry="48"/><circle cx="500" cy="119" r="14"/><ellipse cx="500" cy="167" rx="36" ry="42"/><circle cx="544" cy="113" r="13"/><ellipse cx="544" cy="157" rx="33" ry="39"/><circle cx="584" cy="121" r="15"/><ellipse cx="584" cy="172" rx="38" ry="45"/></g><g fill="#12030C"><circle cx="34" cy="136" r="21"/><ellipse cx="34" cy="207" rx="54" ry="63"/><circle cx="96" cy="144" r="24"/><ellipse cx="96" cy="226" rx="61" ry="72"/><circle cx="158" cy="134" r="19"/><ellipse cx="158" cy="199" rx="48" ry="57"/><circle cx="216" cy="143" r="23"/><ellipse cx="216" cy="221" rx="59" ry="69"/><circle cx="276" cy="135" r="20"/><ellipse cx="276" cy="203" rx="51" ry="60"/><circle cx="338" cy="145" r="24"/><ellipse cx="338" cy="227" rx="61" ry="72"/><circle cx="398" cy="134" r="19"/><ellipse cx="398" cy="199" rx="48" ry="57"/><circle cx="458" cy="142" r="22"/><ellipse cx="458" cy="217" rx="56" ry="66"/><circle cx="520" cy="137" r="23"/><ellipse cx="520" cy="215" rx="59" ry="69"/><circle cx="578" cy="145" r="20"/><ellipse cx="578" cy="213" rx="51" ry="60"/></g><g fill="#080206" stroke="#FF4A3A" stroke-opacity=".26" stroke-width="1.6"><circle cx="62" cy="166" r="31"/><ellipse cx="62" cy="271" rx="79" ry="93"/><circle cx="184" cy="174" r="35"/><ellipse cx="184" cy="293" rx="89" ry="105"/><circle cx="302" cy="162" r="29"/><ellipse cx="302" cy="261" rx="74" ry="87"/><circle cx="424" cy="172" r="33"/><ellipse cx="424" cy="284" rx="84" ry="99"/><circle cx="548" cy="165" r="30"/><ellipse cx="548" cy="267" rx="76" ry="90"/></g><circle cx="112" cy="96" r="19" fill="url(#pg)"/><rect x="107" y="88" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(-14 112 96)"/><circle cx="252" cy="104" r="19" fill="url(#pg)"/><rect x="247" y="96" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(9 252 104)"/><circle cx="392" cy="92" r="19" fill="url(#pg)"/><rect x="387" y="84" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(-8 392 92)"/><circle cx="496" cy="110" r="19" fill="url(#pg)"/><rect x="491" y="102" width="10" height="17" rx="1.8" fill="#FFF1D6" opacity=".92" transform="rotate(12 496 110)"/></g></svg>
    <div class="haze" aria-hidden="true"></div>
    <div class="flash" aria-hidden="true"><i></i><i></i><i></i></div>
    <div class="scan"></div>
@@ -929,4 +941,4 @@ reveal(secs[0]);
 })();
 </script>
 </body>
-                </html>
+ </html>
