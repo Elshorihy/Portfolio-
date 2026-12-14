@@ -922,13 +922,14 @@ body::after {
             addEventListener('pointermove',e=>updatePointer(e.clientX,e.clientY),{passive:true});
           }
           // Project cards react subtly to the visitor, without affecting touch devices.
-          if(!reducedMotion&&matchMedia('(hover:hover) and (pointer:fine)').matches&&projectGrid){
-            projectGrid.addEventListener('pointermove',e=>{
+          const pointerGrid=$('project-grid');
+          if(pointerGrid&&!reducedMotion&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+            pointerGrid.addEventListener('pointermove',e=>{
               const card=e.target.closest('.project-card');if(!card)return;
               const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
               card.style.transform='perspective(900px) rotateX('+((.5-y)*3.5)+'deg) rotateY('+((x-.5)*4)+'deg) translateY(-5px)';
             });
-            projectGrid.addEventListener('pointerout',e=>{const card=e.target.closest('.project-card');if(card&&!card.contains(e.relatedTarget))card.style.transform='';});
+            pointerGrid.addEventListener('pointerout',e=>{const card=e.target.closest('.project-card');if(card&&!card.contains(e.relatedTarget))card.style.transform='';});
           }
           // Hacker mode is a visual easter egg, not a real shell or code executor.
           const toggleHackerMode=()=>{const on=document.body.classList.toggle('hacker-mode');const out=$('terminal-output');if(out){const line=document.createElement('div');line.className='terminal-line';line.textContent=on?'[SYSTEM] GREEN MATRIX THEME: ON':'[SYSTEM] NORMAL THEME RESTORED';out.appendChild(line);}return on;};
@@ -1074,4 +1075,4 @@ body::after {
 })();
 </script>
 </body>
-</html>
+                                                     </html>
