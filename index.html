@@ -3,13 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070C14">
+<meta name="color-scheme" content="dark">
 <title>حمزة شاهين — portfolio v1.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070C14;--panel:#0A111A;--line:#1B2836;--line2:#131E2A;--ink:#E6EDF5;--soft:#B7C3D2;--muted:#7E8DA2;--accent:#4C8DFF;--ok:#3FB950;--code:"JetBrains Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{background:#070C14;color-scheme:dark;scrollbar-color:#1B2836 #070C14;scrollbar-width:thin;overscroll-behavior-y:none;scroll-behavior:smooth}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#070C14}
+::-webkit-scrollbar-thumb{background:#1B2836;border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:#2A3648}
+html,body{min-height:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#deck{position:fixed;inset:0;will-change:transform}
 body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  background:radial-gradient(1100px 600px at 78% -10%,rgba(76,141,255,.10),transparent 60%),radial-gradient(900px 500px at 10% 108%,rgba(76,141,255,.06),transparent 60%)}
@@ -29,7 +38,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .rail a .lbl{opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .35s;white-space:nowrap}
 .rail a.on .lbl{opacity:1;transform:none}
 .prog{position:fixed;bottom:0;right:0;left:0;height:2px;background:#0E1724;z-index:30}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4C8DFF,#8AB4FF);transition:width .12s linear}
+.prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#4C8DFF,#8AB4FF);will-change:transform}
 .hint{position:fixed;bottom:26px;right:26px;z-index:30;font-family:var(--code);font-size:10.5px;color:var(--muted);letter-spacing:.08em;display:flex;align-items:center;gap:8px;transition:opacity .5s}
 .hint span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
@@ -41,7 +50,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .wa:hover .wa-t{opacity:1;transform:translateY(-50%) translateX(0)}
 @media(max-width:900px){ .wa{left:16px;bottom:18px;width:46px;height:46px} .wa .wa-t{display:none} }
 /* ---------- sections ---------- */
-.s{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:96px 90px 80px 96px}
+.s{position:relative;z-index:1;height:100vh;height:100svh;display:flex;align-items:center;padding:96px 90px 80px 96px}
 .s+.s{border-top:1px solid #0F1824}
 .wrap{width:100%;max-width:1180px;margin:0 auto}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
@@ -108,7 +117,17 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 .build{margin-top:30px;font-family:var(--code);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
 /* ---------- cover portrait + fx ---------- */
 .cover{display:grid;grid-template-columns:1.16fr .84fr;gap:40px;align-items:center;max-width:1240px;padding-left:46px}
-.cover-pic{position:relative;height:min(72vh,660px);display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.cover-pic{position:relative;height:min(72vh,660px);display:flex;align-items:flex-end;justify-content:center;isolation:isolate;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#070D16,#05090F 60%,#070C14)}
+.codebar{position:absolute;top:0;left:0;right:0;height:29px;display:flex;align-items:center;gap:8px;padding:0 10px;z-index:6;border-bottom:1px solid var(--line2);background:rgba(7,13,22,.94)}
+.cdots{display:flex;gap:5px;margin-right:4px}.cdots i{width:7px;height:7px;border-radius:50%;background:#1E2A38;display:block}
+.ctab{font-family:var(--code);font-size:10px;color:#4E5D73;padding:3px 8px;border-radius:5px;border:1px solid transparent;white-space:nowrap}
+.ctab.on{color:#AFC7EA;border-color:#1B2836;background:rgba(76,141,255,.10)}
+.codebox{position:absolute;top:29px;left:0;right:0;bottom:0;z-index:0;display:flex;gap:9px;padding:9px 8px 0 10px;overflow:hidden;pointer-events:none}
+.gutter{font-family:var(--code);font-size:9px;line-height:1.62;color:#26364A;text-align:right;padding-right:8px;border-right:1px solid var(--line2);white-space:pre;user-select:none}
+.code{font-family:var(--code);font-size:9px;line-height:1.62;color:#3D5170;margin:0;white-space:pre;overflow:hidden}
+.code .tk{color:#4C6E9E}.code .tstr{color:#3A6A5E}.code .tcm{color:#1F2B3B}.code .tfn{color:#5B7FAC}.code .tnu{color:#6C5C93}
+.caret{display:inline-block;width:5px;height:9px;background:#4C8DFF;vertical-align:-1px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 #s1{overflow:hidden}
 .cover-pic .pwrap{position:absolute;inset:0;pointer-events:none;will-change:transform}
 .cover-pic .pwrap.f{position:relative;inset:auto;pointer-events:auto;will-change:transform}
@@ -179,6 +198,9 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  background:linear-gradient(90deg,transparent,rgba(180,215,255,.85),transparent);box-shadow:0 0 14px rgba(90,160,255,.8)}
 .cover-pic .scan.go{animation:scanrun .42s linear 1}
 @keyframes scanrun{0%{opacity:0;transform:translateY(0)}12%{opacity:.85}88%{opacity:.5}100%{opacity:0;transform:translateY(var(--sh,640px))}}
+#s1.off .sky,#s1.off .halo,#s1.off .halo2,#s1.off .fl,#s1.off .fig .rim,#s1.off .fig .lit,#s1.off .hint span{animation-play-state:paused}
+#s1.off .dust{visibility:hidden}
+#s1.scrolling .sky,#s1.scrolling .halo,#s1.scrolling .halo2,#s1.scrolling .fl,#s1.scrolling .fig .rim,#s1.scrolling .fig .lit{animation-play-state:paused}
 @media(max-width:900px){
  .cover-pic .sky{width:min(88vh,840px);height:min(88vh,840px);bottom:-6%;opacity:.62;animation-duration:60s}
  .cover-pic .dust{opacity:.75}
@@ -190,10 +212,26 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  .cover-pic .sky,.cover-pic .halo,.cover-pic .halo2,.cover-pic .fig,.cover-pic .fig .rim img,.cover-pic .fig .lit{animation:none!important}
 }
 @media(max-width:900px){
- .s{padding:74px 20px 104px}
+ .rv{transform:none;transition:opacity .4s ease;transition-delay:0ms}
+ .s{padding:34px 20px 32px}
+ .plate img{aspect-ratio:16/10}
+ .ptitle{font-size:23px}
+ .meta{margin-top:14px}
+ .spec td{padding:10px 0}
+ .s>.wrap{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ #s2>.wrap,#s9>.wrap,#s10>.wrap{justify-content:space-between}
+ table.spec{font-size:15px}
+ table.spec td{padding:15px 0}
+ .links a{padding:20px 18px}
+ .idx li{padding-top:4px;padding-bottom:4px}
  .cover{grid-template-columns:1fr;gap:10px;max-width:100%;padding-left:0}
  .cover-pic{order:-1;height:min(39vh,330px)}
- .cover-pic .fig{height:min(37vh,312px)}
+ .codebar{height:24px;padding:0 8px}
+ .ctab{font-size:8.5px;padding:2px 6px}
+ .codebox{top:24px;padding:7px 6px 0 7px;gap:6px}
+ .gutter,.code{font-size:7.5px;line-height:1.7}
+ .ctab:not(.on){display:none}
+ .cover-pic .fig{height:min(34vh,286px)}
  .cover-pic .bloom{width:min(38vh,320px);height:min(38vh,320px);bottom:6px}
  .cover-pic .floor{width:min(30vh,240px);bottom:20px}
  .cover-pic .halo{width:min(40vh,330px);height:min(40vh,330px);bottom:2px}
@@ -236,6 +274,7 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 <div class="prog"><i id="bar"></i></div>
 <div class="hint" id="hint">scroll <span>↓</span></div>
 
+<div id="deck">
 <!-- 01 -->
 <section class="s" id="s1" data-lbl="الغلاف">
  <div class="wrap cover">
@@ -252,6 +291,28 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
    <div class="rv term" style="--d:400ms"><span class="p">$</span> whoami <span class="o">→</span> hamza shaheen · full-stack web developer</div>
   </div>
   <div class="cover-pic rv" style="--d:220ms">
+   <div class="codebar" dir="ltr"><span class="cdots"><i></i><i></i><i></i></span><span class="ctab on">hero.tsx</span><span class="ctab">stack.json</span><span class="ctab">me.md</span></div>
+   <div class="codebox" aria-hidden="true" dir="ltr"><div class="gutter">01
+02
+03
+04
+05
+06
+07
+08
+09
+10
+11
+12
+13
+14</div><pre class="code" dir="ltr"><span class="tk">const</span> <span class="tfn">hamza</span> = {
+  <span class="tfn">role</span>: <span class="tstr">"full-stack developer"</span>,
+  <span class="tfn">stack</span>: [<span class="tstr">"react"</span>, <span class="tstr">"ts"</span>, <span class="tstr">"node"</span>],
+  <span class="tfn">ships</span>: <span class="tnu">5</span>, <span class="tcm">// live projects</span>
+  <span class="tfn">test</span>: <span class="tstr">"on my phone"</span>,
+  <span class="tfn">hosting</span>: [<span class="tstr">"workers"</span>, <span class="tstr">"pages"</span>],
+};
+<span class="tk">export default</span> <span class="tfn">hamza</span>;<span class="caret"></span></pre></div>
    <div class="pwrap" data-f="16"><div class="sky"></div></div>
    <canvas class="dust" aria-hidden="true"></canvas>
    <div class="pwrap" data-f="30"><div class="halo"></div><div class="halo2"></div></div>
@@ -288,11 +349,11 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
   <h2 class="rv" style="--d:70ms">الأعمال</h2>
   <p class="rv sub" style="--d:120ms">٥ مشاريع شغالة · كل واحد ليه صفحة في العرض ده</p>
   <ul class="idx rv" style="--d:180ms">
-    <li><span class="n">01</span><span class="nm">موقع الشيخ محمود فتحي<small>أرشيف دروس وخطب بمواعيد ولوحة تحكم للشيخ</small></span><span class="cat">web</span></li>
-    <li><span class="n">02</span><span class="nm">Thanaweya OS<small>جدول مذاكرة ومؤقت تركيز ومتابعة تقدم لطلاب الثانوية</small></span><span class="cat">web</span></li>
-    <li><span class="n">03</span><span class="nm">Elshori7y AI bot<small>بوت تيليجرام بيرد على أي سؤال، مجاني</small></span><span class="cat">bot</span></li>
-    <li><span class="n">04</span><span class="nm">HALOCK<small>بيقفل التطبيقات اللي بتشتتك وقت المذاكرة</small></span><span class="cat">app</span></li>
-    <li><span class="n">05</span><span class="nm">رجال الفجر<small>منبه فجر مش بيتلغي غير بصور وتحدي حسابي</small></span><span class="cat">app</span></li>
+    <li><span class="tnu">01</span><span class="nm">موقع الشيخ محمود فتحي<small>أرشيف دروس وخطب بمواعيد ولوحة تحكم للشيخ</small></span><span class="cat">web</span></li>
+    <li><span class="tnu">02</span><span class="nm">Thanaweya OS<small>جدول مذاكرة ومؤقت تركيز ومتابعة تقدم لطلاب الثانوية</small></span><span class="cat">web</span></li>
+    <li><span class="tnu">03</span><span class="nm">Elshori7y AI bot<small>بوت تيليجرام بيرد على أي سؤال، مجاني</small></span><span class="cat">bot</span></li>
+    <li><span class="tnu">04</span><span class="nm">HALOCK<small>بيقفل التطبيقات اللي بتشتتك وقت المذاكرة</small></span><span class="cat">app</span></li>
+    <li><span class="tnu">05</span><span class="nm">رجال الفجر<small>منبه فجر مش بيتلغي غير بصور وتحدي حسابي</small></span><span class="cat">app</span></li>
   </ul>
  </div>
 </section>
@@ -421,29 +482,57 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
   <div class="rv build" style="--d:220ms"><span dir="ltr">Developed by &lt;/Hamza Shaheen&gt;</span><span dir="ltr">build 2026.12 · v1.0</span></div>
  </div>
 </section>
+</div>
 
 <script>
 const secs=[...document.querySelectorAll('.s')];
-const rail=document.getElementById('rail');
-secs.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span class="bar"></span><span class="lbl">'+s.dataset.lbl+'</span>';rail.appendChild(a);});
-const links=[...rail.children];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});},{threshold:0.28});
+const deck=document.getElementById('deck');
+const bar=document.getElementById('bar');
+const s1=document.getElementById('s1');
+const DUR=460;
+let i=0, moving=false, T=[];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});},{threshold:0.16});
 secs.forEach(s=>io.observe(s));
-const bar=document.getElementById('bar'), pos=document.getElementById('pos'), hint=document.getElementById('hint');
-function upd(){
-  const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
-  bar.style.width=(h>0?(y/h)*100:0)+'%';
-  if(y>60) hint.style.opacity=0; else hint.style.opacity=1;
-  let best=0,bd=1e9;
-  secs.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top);if(d<bd){bd=d;best=i;}});
-  links.forEach((a,i)=>a.classList.toggle('on',i===best));
-  pos.textContent=String(best+1).padStart(2,'0')+' / '+String(secs.length).padStart(2,'0');
+new IntersectionObserver(es=>{es.forEach(e=>{s1.classList.toggle('off',!e.isIntersecting);});},{threshold:0}).observe(s1);
+function measure(){T=secs.map(s=>s.offsetTop);}
+function apply(anim){
+  deck.style.transition=anim?'transform '+DUR+'ms cubic-bezier(.22,.7,.2,1)':'none';
+  deck.style.transform='translate3d(0,'+(-(T[i]||0))+'px,0)';
+  bar.style.transform='scaleX('+(secs.length>1?i/(secs.length-1):0)+')';
 }
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-// keyboard paging for a presentation feel
-addEventListener('keydown',e=>{const i=secs.findIndex(s=>Math.abs(s.getBoundingClientRect().top)<innerHeight/2);
- if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();secs[Math.min(i+1,secs.length-1)].scrollIntoView({behavior:'smooth'});}
- if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();secs[Math.max(i-1,0)].scrollIntoView({behavior:'smooth'});}});
+function go(n){
+  if(moving) return;
+  n=Math.max(0,Math.min(secs.length-1,n));
+  if(n===i) return;
+  i=n; moving=true;
+  s1.classList.add('scrolling');
+  apply(true);
+  setTimeout(function(){moving=false;s1.classList.remove('scrolling');},DUR+40);
+}
+let sy=0,sx=0,st=0;
+addEventListener('touchstart',function(e){if(moving)return;const t=e.touches[0];sy=t.clientY;sx=t.clientX;st=Date.now();},{passive:true});
+addEventListener('touchmove',function(e){if(e.cancelable&&Math.abs(e.touches[0].clientY-sy)>12)e.preventDefault();},{passive:false});
+addEventListener('touchend',function(e){
+  if(moving) return;
+  const t=e.changedTouches[0], dy=t.clientY-sy, dx=t.clientX-sx, dt=Date.now()-st;
+  if(Math.abs(dy)<42||Math.abs(dy)<Math.abs(dx)*1.1||dt>900) return;
+  go(i+(dy<0?1:-1));
+},{passive:true});
+let wAcc=0,wT=null;
+addEventListener('wheel',function(e){
+  e.preventDefault();
+  if(moving) return;
+  wAcc+=e.deltaY;
+  clearTimeout(wT); wT=setTimeout(function(){wAcc=0;},160);
+  if(Math.abs(wAcc)>16){const d=wAcc>0?1:-1;wAcc=0;go(i+d);}
+},{passive:false});
+addEventListener('keydown',function(e){
+  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1);}
+  else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}
+});
+addEventListener('resize',function(){measure();apply(false);},{passive:true});
+addEventListener('load',function(){measure();apply(false);});
+measure();apply(false);
 </script>
 <a class="wa" href="https://wa.me/201159541317" target="_blank" rel="noopener" aria-label="كلمني على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-t">كلمني على واتساب</span></a>
 <script>
@@ -454,11 +543,13 @@ addEventListener('keydown',e=>{const i=secs.findIndex(s=>Math.abs(s.getBoundingC
   var mob=window.matchMedia('(max-width:900px)').matches;
   var cv=pic.querySelector('.dust');
   var ctx=cv&&cv.getContext('2d');
+  var lastW=0;
   var dpr=Math.min(window.devicePixelRatio||1, mob?1.25:1.5);
   var N=mob?26:66, W=1, H=1, ps=[];
   function size(){
     var r=pic.getBoundingClientRect();
     W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
+    lastW=W;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     cv.style.width=W+'px'; cv.style.height=H+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -497,12 +588,14 @@ addEventListener('keydown',e=>{const i=secs.findIndex(s=>Math.abs(s.getBoundingC
   // glitch
   var fgl=pic.querySelector('.fgl'), scan=pic.querySelector('.scan'), gt=null;
   function glitch(){
-    if(!fgl||document.hidden) return;
+    if(!fgl||document.hidden||!vis||pic.classList.contains('scrolling')) return;
     scan.style.setProperty('--sh',H+'px');
     fgl.classList.remove('gl'); scan.classList.remove('go');
-    void fgl.offsetWidth;
-    fgl.classList.add('gl'); scan.classList.add('go');
-    setTimeout(function(){fgl.classList.remove('gl');scan.classList.remove('go');},260);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      if(!vis) return;
+      fgl.classList.add('gl'); scan.classList.add('go');
+      setTimeout(function(){fgl.classList.remove('gl');scan.classList.remove('go');},260);
+    });});
   }
   function startGlitch(){
     if(reduce||gt) return;
@@ -513,7 +606,7 @@ addEventListener('keydown',e=>{const i=secs.findIndex(s=>Math.abs(s.getBoundingC
   function loop(){
     raf=null;
     if(!document.hidden&&vis){
-      draw();
+      if(!pic.classList.contains('scrolling')) draw();
       if(usePar){
         cx+=(tx-cx)*0.055; cy+=(ty-cy)*0.055;
         for(var i=0;i<layers.length;i++){
@@ -536,11 +629,15 @@ addEventListener('keydown',e=>{const i=secs.findIndex(s=>Math.abs(s.getBoundingC
   var rt=null;
   window.addEventListener('resize',function(){
     clearTimeout(rt);
-    rt=setTimeout(function(){ size(); seed(); if(reduce) draw(); else kick(); },220);
+    rt=setTimeout(function(){
+      var w=Math.round(pic.getBoundingClientRect().width);
+      if(w===lastW) return;
+      size(); seed(); if(reduce) draw(); else kick();
+    },260);
   },{passive:true});
   startGlitch();
   kick();
 })();
 </script>
 </body>
- </html>
+</html>
