@@ -216,6 +216,11 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  .cover-pic .sky,.cover-pic .halo,.cover-pic .halo2,.cover-pic .fig,.cover-pic .fig .rim img,.cover-pic .fig .lit{animation:none!important}
 }
 @media(max-width:900px){
+ .rail{left:7px;gap:5px}
+ .rail a{height:22px;gap:0}
+ .rail a .bar{width:7px}
+ .rail a.on .bar{width:16px}
+ .rail a .lbl,.rail a.on .lbl{display:none}
  .rv{transform:translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
  .s{padding:34px 20px 32px}
  .plate img{aspect-ratio:16/10}
@@ -256,7 +261,7 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  .ptitle{font-size:26px}
  .jr{grid-template-columns:1fr}
  .links{grid-template-columns:1fr}
- .rail{display:none}
+ .rail{display:flex}
  .hud .crumb,.hud .status{display:none}
  .idx li{grid-template-columns:32px 1fr;row-gap:2px}
  .idx .cat{grid-column:2}
@@ -275,11 +280,7 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 <link rel="stylesheet" href="hero.css">
 </head>
 <body>
-<div class="hud">
-  <div class="status"><span class="dot"></span><span id="pos" dir="ltr">01 / 10</span></div>
-</div>
 <nav class="rail" id="rail"></nav>
-<div class="prog"><i id="bar"></i></div>
 
 <div id="deck">
 <!-- 01 -->
@@ -674,6 +675,16 @@ const secs=[...document.querySelectorAll('.s')];
 const deck=document.getElementById('deck');
 const bar=document.getElementById('bar');
 const s1=document.getElementById('s1');
+const rail=document.getElementById('rail');
+const links=[];
+secs.forEach(function(sec,idx){
+  const a=document.createElement('a');
+  a.href='#'+sec.id;
+  a.setAttribute('aria-label',sec.dataset.lbl||sec.id);
+  a.innerHTML='<span class="bar"></span><span class="lbl">'+(sec.dataset.lbl||'')+'</span>';
+  a.addEventListener('click',function(e){e.preventDefault();go(idx);});
+  rail.appendChild(a); links.push(a);
+});
 const DUR=800;
 let i=0, moving=false, T=[];
 function reveal(sec){
@@ -686,9 +697,7 @@ function measure(){T=secs.map(s=>s.offsetTop);}
 function apply(anim){
   deck.style.transition=anim?'transform '+DUR+'ms cubic-bezier(.42,0,.2,1)':'none';
   deck.style.transform='translate3d(0,'+(-(T[i]||0))+'px,0)';
-  bar.style.transform='scaleX('+(secs.length>1?i/(secs.length-1):0)+')';
-  const pos=document.getElementById('pos');
-  if(pos) pos.textContent=String(i+1).padStart(2,'0')+' / '+String(secs.length).padStart(2,'0');
+  for(let k=0;k<links.length;k++) links[k].classList.toggle('on',k===i);
 }
 function go(n){
   if(moving) return;
@@ -756,4 +765,4 @@ reveal(secs[0]);
 })();
 </script>
 </body>
-                                   </html>
+ </html>
