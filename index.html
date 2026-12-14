@@ -168,16 +168,19 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 /* figure */
 .cover-pic .fig{position:relative;height:min(64vh,588px);line-height:0;
  filter:none;
- -webkit-mask-image:linear-gradient(to bottom,#000 80%,rgba(0,0,0,.55) 92%,rgba(0,0,0,0) 100%)}
+ -webkit-mask-image:none;mask-image:none}
 .cover-pic .fig .glow{position:absolute;inset:0;z-index:0;pointer-events:none;
  -webkit-mask-image:var(--pic);mask-image:var(--pic);
  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
  background:linear-gradient(178deg,rgba(110,170,255,.60) 0%,rgba(74,134,255,.42) 48%,rgba(52,104,235,.20) 88%);
  filter:blur(17px);transform:scale(1.018);transform-origin:bottom center}
-.cover-pic .fig .rim{position:absolute;inset:0;z-index:1;animation:breathe 6.5s ease-in-out infinite;will-change:opacity;opacity:.1}
+.cover-pic .fig .rim{position:absolute;inset:0;z-index:1;animation:breathe 6.5s ease-in-out infinite;will-change:opacity;opacity:.05}
 .cover-pic .fig .rimin{display:block;height:100%;width:100%;background:var(--pic) bottom center/contain no-repeat;transform:scale(1.012);transform-origin:bottom center;
  filter:brightness(0) invert(1) blur(13px) drop-shadow(0 0 20px rgba(76,141,255,1));opacity:1}
-
+/* v11 dissolve: cutout and its glow fade into the backdrop, no box edge */
+.cover-pic .fig .me{position:relative;z-index:2;height:100%;display:block;filter:contrast(1.03) saturate(1.03);
+ -webkit-mask-image:radial-gradient(ellipse 74% 80% at 50% 38%,#000 60%,rgba(0,0,0,.72) 80%,rgba(0,0,0,0) 100%);
+ mask-image:radial-gradient(ellipse 74% 80% at 50% 38%,#000 60%,rgba(0,0,0,.72) 80%,rgba(0,0,0,0) 100%)}
 .cover-pic .fig .lit,.cover-pic .fig .lit2{position:absolute;inset:0;z-index:3;mix-blend-mode:screen;pointer-events:none;
  -webkit-mask-image:var(--pic);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;
  mask-image:var(--pic);mask-size:100% 100%;mask-repeat:no-repeat}
@@ -195,9 +198,10 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 .cover-pic{background:#0A0206}
 .cover-pic .club{position:absolute;inset:0;z-index:1;pointer-events:none;
  background:
-  radial-gradient(56% 40% at 50% 24%,rgba(255,48,54,.40),rgba(255,48,54,0) 72%),
-  radial-gradient(34% 52% at 6% 2%,rgba(255,74,42,.34),rgba(255,74,42,0) 74%),
-  radial-gradient(38% 58% at 96% 6%,rgba(255,26,66,.32),rgba(255,26,66,0) 76%),
+  /* v11c wash: even red across the panel, no bright core behind the head */
+  radial-gradient(96% 84% at 50% 36%,rgba(255,48,54,.26),rgba(255,48,54,0) 88%),
+  radial-gradient(34% 52% at 6% 2%,rgba(255,74,42,.26),rgba(255,74,42,0) 74%),
+  radial-gradient(38% 58% at 96% 6%,rgba(255,26,66,.24),rgba(255,26,66,0) 76%),
   radial-gradient(96% 30% at 50% 97%,rgba(255,64,48,.50),rgba(255,64,48,0) 72%),
   radial-gradient(126% 62% at 50% 104%,rgba(150,8,30,.66),rgba(150,8,30,0) 62%),
   linear-gradient(180deg,#1D030A 0%,#13040C 44%,#08020A 100%)}
@@ -241,11 +245,12 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 /* red rim + warm key light on him */
 .cover-pic .pwrap.f{z-index:3}
 .cover-pic .fig{height:min(54vh,478px)}
-.cover-pic .fig .glow{
- background:linear-gradient(178deg,rgba(255,116,76,.30) 0%,rgba(255,44,40,.24) 46%,rgba(180,8,40,.10) 88%);
- filter:blur(23px)}
+/* the old halo layer painted a visible box behind the cutout: dropped.
+   the red rim now comes from the drop-shadow on the cutout itself. */
+.cover-pic .fig .glow{display:none}
 .cover-pic .fig .rim img{filter:brightness(0) invert(1) blur(13px) drop-shadow(0 0 22px rgba(255,58,44,1)) drop-shadow(0 0 54px rgba(255,20,44,.85))}
-.cover-pic .fig .me{filter:contrast(1.05) saturate(1.06) brightness(1.07) drop-shadow(0 0 16px rgba(255,66,42,.70)) drop-shadow(0 0 48px rgba(255,18,40,.42))}
+/* v11b evenwash: one tight rim, no wide glow patch */
+.cover-pic .fig .me{filter:contrast(1.05) saturate(1.06) brightness(1.07) drop-shadow(0 0 9px rgba(255,66,42,.50))}
 .cover-pic .fig .lit{background:none}
 .cover-pic .fig .lit2{background:none}
 .cover-pic .scan{background:linear-gradient(90deg,transparent,rgba(255,196,160,.85),transparent);box-shadow:0 0 18px 2px rgba(255,90,70,.5)}
@@ -924,4 +929,4 @@ reveal(secs[0]);
 })();
 </script>
 </body>
-       </html>
+                </html>
