@@ -53,7 +53,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .s{position:relative;z-index:1;height:100vh;height:100svh;display:flex;align-items:center;padding:96px 90px 80px 96px}
 .s+.s{border-top:1px solid #0F1824}
 .wrap{width:100%;max-width:1180px;margin:0 auto}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .62s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 .in .rv{opacity:1;transform:none}
 .eyebrow{font-family:var(--code);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);display:inline-block}
@@ -216,7 +216,7 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  .cover-pic .sky,.cover-pic .halo,.cover-pic .halo2,.cover-pic .fig,.cover-pic .fig .rim img,.cover-pic .fig .lit{animation:none!important}
 }
 @media(max-width:900px){
- .rv{transform:none;transition:opacity .4s ease;transition-delay:0ms}
+ .rv{transform:translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
  .s{padding:34px 20px 32px}
  .plate img{aspect-ratio:16/10}
  .ptitle{font-size:23px}
@@ -674,14 +674,17 @@ const secs=[...document.querySelectorAll('.s')];
 const deck=document.getElementById('deck');
 const bar=document.getElementById('bar');
 const s1=document.getElementById('s1');
-const DUR=460;
+const DUR=800;
 let i=0, moving=false, T=[];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});},{threshold:0.16});
-secs.forEach(s=>io.observe(s));
+function reveal(sec){
+  sec.classList.remove('in');
+  void sec.offsetHeight;
+  setTimeout(function(){sec.classList.add('in');},60);
+}
 new IntersectionObserver(es=>{es.forEach(e=>{s1.classList.toggle('off',!e.isIntersecting);});},{threshold:0}).observe(s1);
 function measure(){T=secs.map(s=>s.offsetTop);}
 function apply(anim){
-  deck.style.transition=anim?'transform '+DUR+'ms cubic-bezier(.22,.7,.2,1)':'none';
+  deck.style.transition=anim?'transform '+DUR+'ms cubic-bezier(.42,0,.2,1)':'none';
   deck.style.transform='translate3d(0,'+(-(T[i]||0))+'px,0)';
   bar.style.transform='scaleX('+(secs.length>1?i/(secs.length-1):0)+')';
   const pos=document.getElementById('pos');
@@ -691,9 +694,14 @@ function go(n){
   if(moving) return;
   n=Math.max(0,Math.min(secs.length-1,n));
   if(n===i) return;
+  const fwd=n>i;
   i=n; moving=true;
   s1.classList.add('scrolling');
   apply(true);
+  if(fwd){
+    secs[i].classList.remove('in');
+    setTimeout(function(){secs[i].classList.add('in');},Math.round(DUR*0.55));
+  } else secs[i].classList.add('in');
   setTimeout(function(){moving=false;s1.classList.remove('scrolling');},DUR+40);
 }
 let sy=0,sx=0,st=0;
@@ -720,6 +728,7 @@ addEventListener('keydown',function(e){
 addEventListener('resize',function(){measure();apply(false);},{passive:true});
 addEventListener('load',function(){measure();apply(false);});
 measure();apply(false);
+reveal(secs[0]);
 </script>
 <a class="wa" href="https://wa.me/201159541317" target="_blank" rel="noopener" aria-label="كلمني على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-t">كلمني على واتساب</span></a>
 <script>
@@ -747,4 +756,4 @@ measure();apply(false);
 })();
 </script>
 </body>
- </html>
+                                   </html>
