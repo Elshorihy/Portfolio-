@@ -261,7 +261,7 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
  .plate.tall img{aspect-ratio:4/3}
  .pcapt{margin-top:10px}
  .sub{font-size:13.5px}
- .build{margin-top:22px}
+ .build{margin-top:22px;padding-bottom:74px}
 }
 </style>
 <link rel="stylesheet" href="hero.css">
@@ -272,7 +272,6 @@ table.spec td:first-child{color:var(--ink);font-weight:500;width:34%}
 </div>
 <nav class="rail" id="rail"></nav>
 <div class="prog"><i id="bar"></i></div>
-<div class="hint" id="hint">scroll <span>↓</span></div>
 
 <div id="deck">
 <!-- 01 -->
@@ -499,6 +498,8 @@ function apply(anim){
   deck.style.transition=anim?'transform '+DUR+'ms cubic-bezier(.22,.7,.2,1)':'none';
   deck.style.transform='translate3d(0,'+(-(T[i]||0))+'px,0)';
   bar.style.transform='scaleX('+(secs.length>1?i/(secs.length-1):0)+')';
+  const pos=document.getElementById('pos');
+  if(pos) pos.textContent=String(i+1).padStart(2,'0')+' / '+String(secs.length).padStart(2,'0');
 }
 function go(n){
   if(moving) return;
@@ -640,4 +641,4 @@ measure();apply(false);
 })();
 </script>
 </body>
-</html>
+        </html>
