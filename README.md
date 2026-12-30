@@ -20,3 +20,4 @@ https://elshorihy.github.io/Portfolio-/
 - The page is a static site; no build command or package installation is required.
 - Styling and animation libraries are loaded from public CDNs.
 - The repository includes `.nojekyll` so GitHub Pages serves the site without Jekyll processing.
+
